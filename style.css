@@ -1,0 +1,21 @@
+:root{--bg:#fff0f6;--card:#fff;--ink:#3d0b24;--pink:#d6246e;--line:#ffc2dc;--gold:#ffd84d}
+.dark{--bg:#21101a;--card:#321827;--ink:#ffe7f1;--line:#6b2a4a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding-bottom:70px}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--pink);color:#fff;border-bottom:4px solid var(--gold)}
+header img{width:48px;border-radius:12px}h1{font-size:1.15rem;margin:0;flex:1}h2{font-size:1.1rem}
+main{max-width:900px;margin:auto;padding:16px}
+button,.btn{display:inline-block;background:var(--pink);color:#fff;border:0;border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
+:focus-visible,label:focus-within{outline:3px solid var(--gold)}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
+textarea,#q,#range,#wm,#cname{width:100%;margin:6px 0}#page,#fs{width:75px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+ul{list-style:none;padding:0}li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+li span{flex:1 1 100%;overflow-wrap:anywhere}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);z-index:2}
+nav button{flex:1;background:none;color:var(--ink);border-radius:0;padding:16px 2px}nav .on{background:var(--pink);color:#fff}
+#stage{overflow:auto;text-align:center}#stage:fullscreen{background:var(--bg)}.night canvas{filter:invert(.9) hue-rotate(180deg)}
+#toast{position:fixed;bottom:80px;left:16px;right:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:12px;border-radius:10px;z-index:3}
+@media(min-width:800px){body{padding:0 0 0 180px}nav{top:0;right:auto;width:180px;flex-direction:column;border-right:1px solid var(--line)}nav button{flex:0}#toast{bottom:20px}}
+#wrap{position:relative;display:inline-block}#ink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}#ink.on{pointer-events:auto;touch-action:none}#token,#gid,#ntitle,#nbody,#ocrout{width:100%;margin:4px 0}
+#cv2{vertical-align:top;margin-left:6px;max-width:48%}#th canvas{border:1px solid var(--line);cursor:pointer}
