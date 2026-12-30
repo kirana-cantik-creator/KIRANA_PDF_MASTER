@@ -1,0 +1,47 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['*.js', '*.html', '*.css', 'libraries/**', 'icons/**']
+  workflow_run:
+    workflows: ['Extract ZIP']
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  apk:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Siapkan proyek Capacitor
+        run: |
+          test -f index.html
+          mkdir -p app/www
+          cp -r *.html *.css *.js manifest.json assets icons libraries app/www/
+          cd app
+          npm init -y
+          npm install @capacitor/core@7.4.3 @capacitor/cli@7.4.3 @capacitor/android@7.4.3 @capacitor/filesystem@7.1.4 @capacitor/share@7.0.2
+          npx cap init "Kirana PDF Master" com.kirana.pdfmaster --web-dir www
+          npx cap add android
+          res=android/app/src/main/res
+          rm -rf $res/mipmap-anydpi-v26
+          for d in $res/mipmap-*; do
+            for n in ic_launcher ic_launcher_round ic_launcher_foreground; do cp ../icons/icon-192.png $d/$n.png; done
+          done
+          npx cap sync android
+      - name: Build
+        run: cd app/android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kirana-pdf-master-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
